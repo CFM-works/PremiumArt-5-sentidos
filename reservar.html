@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reservar · Los cinco sentidos de diciembre</title>
+<link rel="icon" href="favicon.png">
+<!-- Respaldo: si el script no redirige, el navegador lo hace a los 3 s -->
+<meta http-equiv="refresh" content="3;url=https://ignite.paycomet.com/checkouts/3b8c844de5dc5b97f3250d302955fff3">
+<style>
+html,body{height:100%;margin:0}
+body{display:flex;align-items:center;justify-content:center;background:#4A0A14;color:#fff;font:300 16px/1.6 'Heebo',Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+.t{font:300 34px/1.15 'Cormorant',Georgia,serif;margin:0 0 10px}
+.t em{font-style:italic;color:#E9AFA6}
+p{opacity:.85;margin:0 0 22px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#E9AFA6;margin:0 3px;animation:b 1s infinite ease-in-out}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.25}50%{opacity:1}}
+a{color:#fff;font-size:13px;opacity:.75}
+</style>
+<!-- Meta Pixel · respeta la elección de cookies de la landing -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent','revoke');
+fbq('init','2023793318342159');
+fbq('track','PageView');
+(function(){var v=null;try{v=localStorage.getItem('pa_ck')}catch(e){};if(v==='1')fbq('consent','grant');})();
+</script>
+</head>
+<body>
+  <div>
+    <div class="t">Los cinco sentidos <em>de diciembre</em></div>
+    <p>Te llevamos al pago seguro<br><span class="dot"></span><span class="dot"></span><span class="dot"></span></p>
+    <a id="go" href="https://ignite.paycomet.com/checkouts/3b8c844de5dc5b97f3250d302955fff3">Si no avanza, pulsa aquí</a>
+  </div>
+<script>
+/* Esta página existe para que Vercel Analytics cuente cuántas personas pulsan «Reservar».
+   Damos tiempo a que se registre la visita y luego redirigimos al pago. */
+(function(){
+  var URL_PAGO = 'https://ignite.paycomet.com/checkouts/3b8c844de5dc5b97f3250d302955fff3';
+  var done = false;
+  try{ fbq('track','InitiateCheckout',{content_name:'Los cinco sentidos de diciembre',value:50,currency:'EUR',num_items:1}); }catch(e){}
+  function go(){ if(done) return; done = true; location.replace(URL_PAGO); }
+  window.addEventListener('load', function(){ setTimeout(go, 1500); });
+  setTimeout(go, 3000);
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
