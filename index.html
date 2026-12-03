@@ -185,6 +185,25 @@ footer a{text-decoration:none;opacity:.75}
 }
 @media(prefers-reduced-motion:reduce){.b1 .bg{animation:none}.rv{opacity:1;transform:none;transition:none}.slides img{transition:opacity .2s}}
 </style>
+<!-- Meta Pixel (premiumart.art) · solo se activa si el visitante acepta cookies -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent','revoke');
+fbq('init','2023793318342159');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Los cinco sentidos de diciembre',content_category:'Evento',value:50,currency:'EUR'});
+</script>
+<style>
+.ck-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:560px;margin:0 auto;background:rgba(15,13,12,.96);color:#fff;padding:16px 18px;font:300 13px/1.5 var(--sans);display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.ck-bar[hidden]{display:none}
+.ck-bar p{flex:1 1 240px;margin:0}
+.ck-bar button{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:12px 16px;cursor:pointer;border:1px solid #fff;background:transparent;color:#fff}
+.ck-bar button.ok{background:#fff;color:var(--wine)}
+</style>
 </head>
 <body>
 
@@ -265,7 +284,7 @@ footer a{text-decoration:none;opacity:.75}
         <div class="big">50 €<s>60 €</s></div>
         <small>10 primeras plazas a 50 €<br>después, 60 € · 20 plazas · IVA incluido</small>
       </div>
-      <a class="btn wine" href="https://ignite.paycomet.com/checkouts/3b8c844de5dc5b97f3250d302955fff3" target="_blank" rel="noopener">Reservar</a>
+      <a class="btn wine" href="reservar.html">Reservar</a>
       <div class="secure"><svg width="11" height="13" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="6" width="10" height="7" rx="1"/><path d="M3.5 6V4a2.5 2.5 0 015 0v2"/></svg>Pago seguro · confirmación por email · factura disponible</div>
       </div>
       <div id="soldout" hidden>
@@ -335,6 +354,32 @@ var AGOTADO = false;
   var s=document.getElementById('sticky'),hero=document.querySelector('.b1'),book=document.getElementById('reserva');
   function chk(){var y=window.scrollY,h=hero.offsetHeight,b=book.getBoundingClientRect();s.classList.toggle('on',y>h*.8&&!(b.top<window.innerHeight*.6&&b.bottom>0))}
   window.addEventListener('scroll',chk,{passive:true});chk();
+})();
+</script>
+<div class="ck-bar" id="ckbar" hidden>
+  <p>Usamos cookies de medición (Meta) para saber qué anuncios funcionan. ¿Nos das permiso?</p>
+  <button type="button" id="ck-no">Rechazar</button>
+  <button type="button" class="ok" id="ck-ok">Aceptar</button>
+</div>
+<script>
+/* ===== META PIXEL · EVENTOS =====
+   ViewContent  -> al cargar la página (arriba, en <head>)
+   InitiateCheckout -> clic en "Reservar"
+   Lead         -> lista de espera enviada con éxito (?lista=ok)
+   Purchase     -> debe ir en la página de confirmación de pago (no está en este archivo) */
+(function(){
+  var K='pa_ck', bar=document.getElementById('ckbar'), v=null;
+  try{v=localStorage.getItem(K)}catch(e){}
+  function grant(){fbq('consent','grant');}
+  if(v==='1'){grant();}else if(v!=='0'){bar.hidden=false;}
+  document.getElementById('ck-ok').onclick=function(){try{localStorage.setItem(K,'1')}catch(e){};bar.hidden=true;grant();};
+  document.getElementById('ck-no').onclick=function(){try{localStorage.setItem(K,'0')}catch(e){};bar.hidden=true;};
+  document.querySelectorAll('a[href*="reservar"]').forEach(function(a){
+    a.addEventListener('click',function(){fbq('track','InitiateCheckout',{content_name:'Los cinco sentidos de diciembre',value:50,currency:'EUR',num_items:1});});
+  });
+  if(/[?&]lista=ok/.test(location.search)){
+    fbq('track','Lead',{content_name:'Lista de espera 19/12',value:0,currency:'EUR'});
+  }
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
